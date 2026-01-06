@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>تحدي الأرقام</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#020617">
+<style>
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system;
+  background: linear-gradient(135deg, #1e3a8a, #0f172a);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.game {
+  background: #020617;
+  padding: 24px;
+  border-radius: 16px;
+  width: 320px;
+  text-align: center;
+}
+.number {
+  font-size: 64px;
+  margin: 20px 0;
+}
+.buttons button {
+  width: 45%;
+  padding: 12px;
+  margin: 5px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+}
+.even { background: #22c55e; }
+.odd  { background: #3b82f6; }
+</style>
+</head>
+<body>
+
+<div class="game">
+  <h2>🔢 تحدي الأرقام</h2>
+  <div class="number" id="number">?</div>
+  <div class="buttons">
+    <button class="even" onclick="check('even')">زوجي</button>
+    <button class="odd" onclick="check('odd')">فردي</button>
+  </div>
+  <p>⭐ النقاط: <span id="score">0</span></p>
+  <p>❤️ القلوب: <span id="lives">3</span></p>
+</div>
+
+<script>
+let score = 0;
+let lives = 3;
+let currentNumber = 0;
+
+function newNumber() {
+  currentNumber = Math.floor(Math.random() * 100);
+  document.getElementById("number").textContent = currentNumber;
+}
+
+function check(type) {
+  const even = currentNumber % 2 === 0;
+  if ((type === 'even' && even) || (type === 'odd' && !even)) {
+    score++;
+  } else {
+    lives--;
+  }
+  document.getElementById("score").textContent = score;
+  document.getElementById("lives").textContent = lives;
+  if (lives <= 0) {
+    alert("انتهت اللعبة! نقاطك: " + score);
+    score = 0;
+    lives = 3;
+  }
+  newNumber();
+}
+
+newNumber();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+
+</body>
+</html>
